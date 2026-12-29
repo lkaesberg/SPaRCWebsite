@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Reasoning Benchmarks for LLMs and VLMs Compared</title>
+<meta name="description" content="14 spatial reasoning benchmarks for language and vision models: input, skill, size, human results and the best model in each paper, with links.">
+<link rel="canonical" href="https://sparc.gipplab.org/spatial-reasoning-benchmarks/">
+<link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#00a07a">
+<meta property="og:site_name" content="SPaRC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sparc.gipplab.org/spatial-reasoning-benchmarks/">
+<meta property="og:title" content="Spatial Reasoning Benchmarks for LLMs and VLMs Compared">
+<meta property="og:description" content="14 spatial reasoning benchmarks for language and vision models: input, skill, size, human results and the best model in each paper, with links.">
+<meta property="og:image" content="https://sparc.gipplab.org/graphics/og-card.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sparc.gipplab.org/spatial-reasoning-benchmarks/", "url": "https://sparc.gipplab.org/spatial-reasoning-benchmarks/", "name": "Spatial reasoning benchmarks for LLMs and VLMs", "headline": "Spatial reasoning benchmarks for LLMs and VLMs", "description": "14 spatial reasoning benchmarks for language and vision models: input, skill, size, human results and the best model in each paper, with links.", "dateModified": "2026-12-29", "inLanguage": "en", "author": {"@type": "Person", "name": "Lars Benedikt Kaesberg", "url": "https://github.com/lkaesberg"}, "publisher": {"@type": "ResearchOrganization", "name": "GippLab, University of Göttingen", "url": "https://gipplab.org/"}, "about": {"@type": "Dataset", "name": "SPaRC: A Spatial Pathfinding Reasoning Challenge", "url": "https://sparc.gipplab.org/", "description": "1,000 grid pathfinding puzzles that test spatial reasoning in language models.", "license": "https://creativecommons.org/licenses/by-sa/4.0/", "creator": {"@type": "Person", "name": "Lars Benedikt Kaesberg"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SPaRC", "item": "https://sparc.gipplab.org/"}, {"@type": "ListItem", "position": 2, "name": "Spatial reasoning benchmarks for LLMs and VLMs", "item": "https://sparc.gipplab.org/spatial-reasoning-benchmarks/"}]}]}</script>
+</head>
+<body>
+<!-- Built by _src/build.py. Edit the text there, not here. -->
+<nav class="nav" aria-label="Main"><div class="wrap"><a class="brand" href="/" aria-label="SPaRC home"><img src="/favicon/favicon.svg" alt="" width="26" height="26"><span>SPaRC</span></a><ul><li><a href="/leaderboard/">Leaderboard</a></li><li><a href="/spatial-reasoning-test/">Take the test</a></li><li><a href="/llm-benchmarks/">LLM benchmarks</a></li><li><a href="/spatial-reasoning-benchmarks/" aria-current=page>Spatial benchmarks</a></li><li><a href="/#evaluate">Evaluate a model</a></li></ul></div></nav>
+<main class="wrap">
+<h1>Spatial reasoning benchmarks for LLMs and VLMs</h1>
+<div class="text">
+<p class="lead">Spatial reasoning benchmarks test whether a model understands where things are, how they fit together and how to get from one place to another. This page compares 14 of them, for text-only language models and for models that see images or video.</p>
+<p>In every paper here that reports results for both, people beat the best model.</p>
+<p class="updated">Checked against the original papers on 29 December 2026. This page is written by the makers of SPaRC, one of the 14.</p>
+</div>
+
+<h2 id="text">Benchmarks that work with text</h2>
+<p class="text">These can test a language model without vision. If it fails, poor eyesight is not the reason.</p>
+<div class="table" tabindex="0" role="region" aria-label="Spatial reasoning benchmarks: text"><table class="wide"><thead><tr><th scope="col">Benchmark</th><th scope="col">Year</th><th scope="col">Input</th><th scope="col">Skill</th><th scope="col">Test items</th><th scope="col">Humans</th><th scope="col">Best model in the paper</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/">SPaRC</a></th><td class="year">2025</td><td>Text, or image</td><td>Plan a path through a grid under several rules</td><td>500</td><td>98.0%</td><td>o4-mini, 15.8% (<a href="https://arxiv.org/abs/2505.16686">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://github.com/binisalegend/SiT-Bench">SiT-Bench</a></th><td class="year">2026</td><td>Text</td><td>Navigate and take perspectives in described scenes</td><td>3,892</td><td>74.42%</td><td>Gemini 3 Flash, 59.46% (<a href="https://arxiv.org/abs/2601.03590">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://spatialeval.github.io/">SpatialEval</a></th><td class="year">2024</td><td>Text, image or both</td><td>Read maps, mazes and grids</td><td>4,635 per input type</td><td>Not reported</td><td>GPT-4o, 41.0% on mazes and 98.9% on grids (<a href="https://arxiv.org/abs/2406.14852">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ZhengxiangShi/StepGame">StepGame</a></th><td class="year">2022</td><td>Text</td><td>Chain up to ten stated positions</td><td>100,000</td><td>Not reported</td><td>TP-MANN, 52.99% for up to five steps (<a href="https://arxiv.org/abs/2204.08292">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://github.com/apple/ml-space-benchmark">SPACE</a></th><td class="year">2024</td><td>Text, image, video</td><td>Mental rotation, perspective and route finding from cognitive science</td><td>about 2,400</td><td>80 to 100% with images on large-scale tasks</td><td>Differs by task (<a href="https://arxiv.org/abs/2410.06468">paper</a>)</td></tr>
+</tbody></table></div>
+
+<h2 id="vision">Benchmarks with images or video</h2>
+<p class="text">These test seeing and reasoning together, which is closer to robots, maps and everyday photos.</p>
+<div class="table" tabindex="0" role="region" aria-label="Spatial reasoning benchmarks: vision"><table class="wide"><thead><tr><th scope="col">Benchmark</th><th scope="col">Year</th><th scope="col">Input</th><th scope="col">Skill</th><th scope="col">Test items</th><th scope="col">Humans</th><th scope="col">Best model in the paper</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://vision-x-nyu.github.io/thinking-in-space.github.io/">VSI-Bench</a></th><td class="year">2024</td><td>Video</td><td>Remember the layout, distances and sizes of a room</td><td>5,130</td><td>79.2 (400 questions)</td><td>Gemini 1.5 Pro, 48.8 on the same questions (<a href="https://arxiv.org/abs/2412.14171">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://qizekun.github.io/omnispatial/">OmniSpatial</a></th><td class="year">2025</td><td>Image</td><td>Motion, spatial logic and perspective taking</td><td>about 1,500</td><td>92.63%</td><td>o3, 56.33% (<a href="https://arxiv.org/abs/2506.03135">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://github.com/InternRobotics/MMSI-Bench">MMSI-Bench</a></th><td class="year">2025</td><td>Several images</td><td>Combine views to find positions and motion</td><td>1,000</td><td>97.2%</td><td>GPT-5, 41.9% (<a href="https://arxiv.org/abs/2505.23764">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://mll-lab-nu.github.io/mind-cube">MindCube</a></th><td class="year">2025</td><td>Several images</td><td>Build a mental model of a scene, hidden objects included</td><td>21,154</td><td>94.55% (1,050 questions)</td><td>DeepSeek-VL2-Small, 47.62% on all questions (<a href="https://arxiv.org/abs/2506.21458">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://wangst0181.github.io/SpatialViz-Bench/">SpatialViz-Bench</a></th><td class="year">2025</td><td>Image</td><td>Rotation, folding and cross-sections</td><td>1,180</td><td>82.46%</td><td>Gemini 2.5 Pro, 44.66% (<a href="https://arxiv.org/abs/2507.07610">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://zeyofu.github.io/blink/">BLINK</a></th><td class="year">2024</td><td>One or more images</td><td>Basic visual perception, partly spatial</td><td>3,807</td><td>95.70%</td><td>GPT-4o, 59.03% (<a href="https://arxiv.org/abs/2404.12390">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/datasets/nyu-visionx/CV-Bench">CV-Bench</a></th><td class="year">2024</td><td>Image</td><td>Position, counting, depth and distance</td><td>2,638</td><td>Not reported</td><td>Cambrian-1-34B, 74.0% in 2D and 79.7% in 3D (<a href="https://arxiv.org/abs/2406.16860">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://www.anjiecheng.me/SpatialRGPT">SpatialRGPT-Bench</a></th><td class="year">2024</td><td>Image with marked regions</td><td>Judge size, distance and direction in 3D</td><td>1,406</td><td>Not reported</td><td>SpatialRGPT, 92.69% on questions without numbers (<a href="https://arxiv.org/abs/2406.01584">paper</a>)</td></tr>
+<tr><th scope="row"><a href="https://github.com/amitakamath/whatsup_vlms">What'sUp</a></th><td class="year">2023</td><td>Image</td><td>Tell on, under, left of and right of apart</td><td>820</td><td>100% (estimate from 100 samples)</td><td>BLIP-VQA, 47.8% (<a href="https://arxiv.org/abs/2310.19785">paper</a>)</td></tr>
+</tbody></table></div>
+<p class="note text">"Best model in the paper" is the best result when the paper came out, not today's record. Humans and models were not always tested on the same questions; the table says so where they differ.</p>
+
+<div class="text">
+<h2>Which one fits your question</h2>
+<ul class="links">
+<li><strong>Planning and constraints:</strong> SPaRC. The model has to produce a full path, so guessing doesn't help.</li>
+<li><strong>Rooms and real scenes:</strong> VSI-Bench for video, MMSI-Bench and MindCube for several photos.</li>
+<li><strong>Classic tests of mental rotation and folding:</strong> SpatialViz-Bench and SPACE.</li>
+<li><strong>Simple prepositions:</strong> What'sUp.</li>
+<li><strong>Text against image on the same questions:</strong> SpatialEval and SPaRC.</li>
+<li><strong>Many benchmarks at once:</strong> <a href="https://arxiv.org/abs/2508.13142">EASI</a>, an evaluation suite that runs eight of them, with <a href="https://easi.lmms-lab.com/leaderboard/">a shared leaderboard</a>.</li>
+</ul>
+
+<h2>Text or image: it changes the result</h2>
+<p>In the SPaRC paper, o4-mini solved 15.8% of the puzzles as text and 5.6% as images. A later study, <a href="https://arxiv.org/abs/2608.21170">Is Visual Prompting All You Need?</a>, drew the same puzzles more clearly and saw models solve up to 34 percentage points more. So a low score on an image benchmark can come from seeing badly, from reasoning badly, or from both.</p>
+
+<h2>What is different about SPaRC</h2>
+<p>SPaRC puzzles have checkable answers: a path is right or wrong, and all valid solutions are known. They come in five difficulty levels, which shows where a model stops coping. In our newest runs GPT-6.1 Sol solves 83.6% overall but 49.4% at level 5, where people reach 94.5%.</p>
+<p>It has limits too. The puzzles are small, artificial grids, so a good score doesn't show that a model can find its way through a building. The test puzzles are public and could end up in training data.</p>
+
+<h2>More on this site</h2>
+<ul class="links">
+<li><a href="/leaderboard/">SPaRC leaderboard</a> with results by difficulty level</li>
+<li><a href="/spatial-reasoning-test/">Spatial reasoning test</a>: try five of the puzzles</li>
+<li><a href="/llm-benchmarks/">LLM benchmarks compared</a>, from MMLU to ARC-AGI</li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap"><ul><li><a href="/">SPaRC benchmark</a></li><li><a href="/leaderboard/">Leaderboard</a></li><li><a href="/spatial-reasoning-test/">Take the test</a></li><li><a href="/llm-benchmarks/">LLM benchmarks</a></li><li><a href="/spatial-reasoning-benchmarks/">Spatial benchmarks</a></li><li><a href="/#evaluate">Evaluate a model</a></li><li><a href="https://huggingface.co/datasets/lkaesberg/SPaRC">Dataset</a></li><li><a href="https://github.com/lkaesberg/SPaRC">Code</a></li></ul>
+<p>SPaRC was published at <a href="https://aclanthology.org/2025.emnlp-main.526/">EMNLP 2025</a> by Lars Benedikt Kaesberg, Jan Philip Wahle, Terry Ruas and Bela Gipp, University of Göttingen.</p></div></footer>
+</body>
+</html>

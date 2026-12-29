@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SPaRC – Spatial Pathfinding Reasoning Challenge</title>
+    <title>SPaRC: Spatial Reasoning Benchmark for LLMs, with Leaderboard</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
@@ -12,8 +12,7 @@
     <link rel="manifest" href="/favicon/site.webmanifest" />
     
     <!-- Google meta information -->
-    <meta name="description" content="SPaRC is a dataset of 1,000 two-dimensional grid puzzles for testing spatial reasoning in language models.">
-    <meta name="keywords" content="spatial reasoning, pathfinding, language models, AI reasoning, spatial cognition">
+    <meta name="description" content="SPaRC is an LLM benchmark of 1,000 grid puzzles that test spatial reasoning. Humans solve 98.0%, the best model 83.6%. See the leaderboard and play.">
     <meta name="author" content="Lars Benedikt Kaesberg, Jan Philip Wahle, Terry Ruas, Bela Gipp">
     
     <!-- Open Graph metadata for social sharing (Discord, Slack, X, LinkedIn). theme-color is the colour bar of the Discord embed. -->
@@ -135,6 +134,7 @@
       .hero-text { min-width: 0; }
       .venue { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.1rem; }
       .venue span { margin-right: 0.3rem; }
+      .hero-title span.wordmark, .hero-title .paper-title { display: block; }
       .wordmark { font-size: clamp(4rem, 10vw, 6.4rem); font-weight: 900; letter-spacing: -0.02em; line-height: 0.95; }
       .wordmark .lo { font-weight: 900; }
       .paper-title { font-weight: 700; font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.35; margin: 1rem 0 1rem; max-width: 30ch; }
@@ -357,8 +357,7 @@
       <div class="wrap hero-main">
         <div class="hero-text">
           <div class="venue"><span>EMNLP 2025 · Main</span> Suzhou, China</div>
-          <h1 class="wordmark">SPa<span class="lo">R</span>C</h1>
-          <p class="paper-title">A Spatial Pathfinding Reasoning Challenge for grounding language models in spatial cognition</p>
+          <h1 class="hero-title"><span class="wordmark">SPa<span class="lo">R</span>C</span> <span class="paper-title">A Spatial Pathfinding Reasoning Challenge for grounding language models in spatial cognition</span></h1>
           <p class="authors"><strong>Lars Benedikt Kaesberg</strong>, <strong>Jan Philip Wahle</strong>, <strong>Terry Ruas</strong>, <strong>Bela Gipp</strong><br>University of Göttingen, Germany</p>
           <div class="hero-actions">
             <a href="https://aclanthology.org/2025.emnlp-main.526" target="_blank" rel="noopener" class="btn btn-accent">Read the paper</a>
@@ -402,6 +401,7 @@
         <div class="wrap">
           <h2 class="news-title" id="news-title">News</h2>
           <ul class="news-list">
+            <li><time datetime="2026-12-29">Dec 2026</time><span>New on this site: a <a href="/spatial-reasoning-test/">five-puzzle spatial reasoning test</a> against AI models, a <a href="/leaderboard/">full leaderboard</a> and a guide to <a href="/llm-benchmarks/">LLM benchmarks</a>.</span></li>
             <li><time datetime="2026-11-01">Nov 2026</time><span><a href="https://towardsdatascience.com/fix-the-image-not-the-prompt/" target="_blank" rel="noopener">Fix the Image, Not the Prompt</a> on Towards Data Science explains why changing the image helps vision models more than rewording the prompt.</span></li>
             <li><time datetime="2026-10-21">Oct 2026</time><span><a href="https://towardsdatascience.com/spatial-reasoning-in-ai-models-taken-apart/" target="_blank" rel="noopener">Spatial Reasoning in AI Models, Taken Apart</a> on Towards Data Science walks through all three papers in plain language.</span></li>
             <li><time datetime="2026-10-13">Oct 2026</time><span>Leaderboard update with newer models. GPT-6.1 Sol solves 83.6% of the test puzzles but only 49.4% of the hardest ones; humans solve 94.5% of those. <a href="#leaderboard">See the results</a>.</span></li>
@@ -420,7 +420,7 @@
               <div class="eyebrow">The benchmark</div>
               <h2>Draw one line from start to exit</h2>
               <div style="height:1.2rem"></div>
-              <p class="lead">Many reasoning benchmarks mix spatial thinking with surface-level language patterns. SPaRC tests spatial reasoning on its own: 1,000 two-dimensional grid puzzles in the style of the game <em>The Witness</em>.</p>
+              <p class="lead">Many reasoning benchmarks mix spatial thinking with surface-level language patterns. SPaRC is an LLM benchmark that tests spatial reasoning on its own: 1,000 two-dimensional grid puzzles in the style of the game <em>The Witness</em>.</p>
               <p>Each puzzle asks for one path from the start node to the exit that satisfies every rule on the board at once. Solving one takes path planning, rule checking and counting. Humans solve 98% of the puzzles. Their median time per puzzle ranges from 7.1 seconds at level 1 to 85.6 seconds at level 5. The models in the paper solve only 0.4% to 15.8%. Newer models do much better, but they still fail on most of the hardest puzzles.</p>
             </div>
             <ul class="points" id="key-features">
@@ -431,11 +431,11 @@
           </div>
           <div class="figure-pair">
             <figure>
-              <img src="graphics/images/teaser.png" alt="Three SPaRC puzzles and their solutions: dots, triangles and stars" loading="lazy" width="1560" height="1624">
+              <img src="graphics/images/teaser.webp" alt="Three SPaRC puzzles and their solutions: dots, triangles and stars" loading="lazy" width="1560" height="1624">
               <figcaption>Three puzzles (left) and their solutions (right).</figcaption>
             </figure>
             <figure>
-              <img src="graphics/figure2_solve_rates.png" alt="Bar chart of solve rates for humans and the models in the paper" loading="lazy" width="3060" height="1559">
+              <img src="graphics/figure2_solve_rates.webp" alt="Bar chart of solve rates for humans and the models in the paper" loading="lazy" width="1560" height="795">
               <figcaption>Solve rates in the paper: humans 98.0%, o4-mini 15.8%, and below 10% for the other models.</figcaption>
             </figure>
           </div>
@@ -543,7 +543,7 @@
               <div class="eyebrow">Try it</div>
               <h2>Solve a test puzzle</h2>
               <div style="height:1rem"></div>
-              <p>This is a real puzzle from the test set. Click the board, then trace a line from the start circle to the exit. You can also show the stored solution or load another puzzle.</p>
+              <p>This is a real puzzle from the test set. Click the board, then trace a line from the start circle to the exit. You can also show the stored solution or load another puzzle. For a challenge, <a href="/spatial-reasoning-test/">take the five-puzzle test</a> and compare yourself with AI models.</p>
               <div class="puzzle-controls">
                 <button id="show-solution-btn" class="btn btn-accent"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg> Show Solution</button>
                 <button id="randomize-puzzle-btn" class="btn"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg> Random Puzzle</button>
@@ -575,7 +575,7 @@
         <div class="wrap">
           <div class="section-head">
             <div class="eyebrow">Results</div>
-            <h2>Leaderboard</h2>
+            <h2>LLM leaderboard</h2>
             <p>Accuracy on the 500 SPaRC test puzzles. "Hard" is difficulty level 5. "Invalid path" is the share of answers that are not a valid line from start to end (Table 7 in the paper). Click a column to sort. The best value in each column is highlighted, counting only runs on (nearly) all 500 puzzles. Last updated: 13 October 2026.</p>
           </div>
           <div class="lb-tabs" role="tablist" aria-label="Evaluation setting">
@@ -604,14 +604,18 @@
             <table>
               <thead><tr><th>Model</th><th class="num">All</th><th class="num">L1</th><th class="num">L2</th><th class="num">L3</th><th class="num">L4</th><th class="num">L5</th></tr></thead>
               <tbody>
+                <!-- leaderboard:start (written by _src/build.py) -->
                 <tr class="human-row"><td><img class="lb-logo" src="graphics/images/logos/models/human.svg" alt="" width="20" height="20"><strong>Human</strong></td><td class="num">98.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">94.4%</td><td class="num">94.5%</td></tr>
-                <tr><td><img class="lb-logo" src="graphics/images/logos/models/openai.png" alt="" width="20" height="20">o4-mini</td><td class="num">15.8%</td><td class="num">47.7%</td><td class="num">19.5%</td><td class="num">10.7%</td><td class="num">1.2%</td><td class="num">1.1%</td></tr>
-                <tr><td><img class="lb-logo" src="graphics/images/logos/models/openai.png" alt="" width="20" height="20">o3-mini</td><td class="num">8.2%</td><td class="num">29.1%</td><td class="num">10.2%</td><td class="num">2.5%</td><td class="num">1.2%</td><td class="num">0.0%</td></tr>
-                <tr><td><img class="lb-logo" src="graphics/images/logos/models/qwen.svg" alt="" width="20" height="20">QwQ 32B</td><td class="num">5.8%</td><td class="num">20.9%</td><td class="num">5.9%</td><td class="num">2.5%</td><td class="num">1.2%</td><td class="num">0.0%</td></tr>
-                <tr><td><img class="lb-logo" src="graphics/images/logos/models/deepseek.svg" alt="" width="20" height="20">R1 70B</td><td class="num">4.0%</td><td class="num">17.4%</td><td class="num">2.5%</td><td class="num">1.7%</td><td class="num">0.0%</td><td class="num">0.0%</td></tr>
-                <tr><td><img class="lb-logo" src="graphics/images/logos/models/openai.png" alt="" width="20" height="20">GPT-4.1</td><td class="num">1.6%</td><td class="num">7.0%</td><td class="num">0.8%</td><td class="num">0.8%</td><td class="num">0.0%</td><td class="num">0.0%</td></tr>
-                <tr><td><img class="lb-logo" src="graphics/images/logos/models/gemma.svg" alt="" width="20" height="20">Gemma-3 27B</td><td class="num">1.2%</td><td class="num">3.5%</td><td class="num">0.8%</td><td class="num">0.8%</td><td class="num">0.0%</td><td class="num">1.1%</td></tr>
-                <tr><td><img class="lb-logo" src="graphics/images/logos/models/qwen.svg" alt="" width="20" height="20">Qwen 2.5 72B</td><td class="num">0.4%</td><td class="num">0.0%</td><td class="num">1.7%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">0.0%</td></tr>
+                <tr><td><img class="lb-logo" src="graphics/images/logos/models/openai.png" alt="" width="20" height="20">GPT-6.1 Sol</td><td class="num">83.6%</td><td class="num">100.0%</td><td class="num">94.1%</td><td class="num">87.6%</td><td class="num">82.6%</td><td class="num">49.4%</td></tr>
+                <tr><td><img class="lb-logo" src="graphics/images/logos/models/gemini.svg" alt="" width="20" height="20">Gemini 3.8 Flash (100 puzzles)</td><td class="num">80.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">95.0%</td><td class="num">75.0%</td><td class="num">30.0%</td></tr>
+                <tr><td><img class="lb-logo" src="graphics/images/logos/models/deepseek.svg" alt="" width="20" height="20">DeepSeek V4.1 Flash</td><td class="num">41.8%</td><td class="num">89.5%</td><td class="num">55.9%</td><td class="num">40.5%</td><td class="num">15.1%</td><td class="num">4.5%</td></tr>
+                <tr><td><img class="lb-logo" src="graphics/images/logos/models/qwen.svg" alt="" width="20" height="20">Qwen 3.5 397B (AWQ)</td><td class="num">38.0%</td><td class="num">83.7%</td><td class="num">50.0%</td><td class="num">37.2%</td><td class="num">11.6%</td><td class="num">4.5%</td></tr>
+                <tr><td><img class="lb-logo" src="graphics/images/logos/models/anthropic.svg" alt="" width="20" height="20">Claude Sonnet 5.5 (100 puzzles)</td><td class="num">34.0%</td><td class="num">80.0%</td><td class="num">30.0%</td><td class="num">20.0%</td><td class="num">30.0%</td><td class="num">10.0%</td></tr>
+                <tr><td><img class="lb-logo" src="graphics/images/logos/models/qwen.svg" alt="" width="20" height="20">Qwen 3.5 27B (498 puzzles)</td><td class="num">33.9%</td><td class="num">77.9%</td><td class="num">48.3%</td><td class="num">29.8%</td><td class="num">7.1%</td><td class="num">3.4%</td></tr>
+                <tr><td><img class="lb-logo" src="graphics/images/logos/models/openai.png" alt="" width="20" height="20">GPT-OSS 120B</td><td class="num">21.6%</td><td class="num">64.0%</td><td class="num">26.3%</td><td class="num">9.9%</td><td class="num">8.1%</td><td class="num">3.4%</td></tr>
+                <tr><td><img class="lb-logo" src="graphics/images/logos/models/gemma.svg" alt="" width="20" height="20">Gemma 4 31B</td><td class="num">16.6%</td><td class="num">51.2%</td><td class="num">21.2%</td><td class="num">6.6%</td><td class="num">4.7%</td><td class="num">2.2%</td></tr>
+                <tr><td><img class="lb-logo" src="graphics/images/logos/models/olmo.png" alt="" width="20" height="20">OLMo 3.1 32B</td><td class="num">16.2%</td><td class="num">51.2%</td><td class="num">20.3%</td><td class="num">9.1%</td><td class="num">2.3%</td><td class="num">0.0%</td></tr>
+                <!-- leaderboard:end -->
               </tbody>
             </table>
           </div>
@@ -823,15 +827,16 @@
               }
             });
           </script>
+          <p class="eval-note">See the <a href="/leaderboard/">full leaderboard</a> with every setting and level, <a href="/llm-benchmarks/">how SPaRC compares with other LLM benchmarks</a>, or an overview of <a href="/spatial-reasoning-benchmarks/">spatial reasoning benchmarks</a>.</p>
           <div class="findings">
             <figure>
               <h3>Where models go wrong</h3>
-              <img src="graphics/figure_radar_error_types_seaborn.png" alt="Radar chart of error types for reasoning and instruction models" loading="lazy">
+              <img src="graphics/figure_radar_error_types_seaborn.webp" alt="Radar chart of error types for reasoning and instruction models" loading="lazy" width="1560" height="1297">
               <figcaption>Error types by model type. Reasoning models handle basic path rules better but still struggle when several rules interact.</figcaption>
             </figure>
             <figure>
               <h3>A reasoning failure up close</h3>
-              <img src="graphics/reasoning.png" alt="Annotated reasoning trace of a failed attempt on puzzle 80a59619e323acba" loading="lazy">
+              <img src="graphics/reasoning.webp" alt="Annotated reasoning trace of a failed attempt on puzzle 80a59619e323acba" loading="lazy" width="1394" height="1582">
               <figcaption>Puzzle 80a59619e323acba, attempted by DeepSeek R1 Llama 70B. The model commits to a chain of steps without checking each one, which leads to careless mistakes.</figcaption>
             </figure>
           </div>
@@ -989,6 +994,10 @@ print(len(puzzle["solutions"]))    # number of valid solutions</pre></div>
           <p>For questions, feedback or collaboration, write to <span class="mail">l.kaesberg@uni-goettingen.de</span>.</p>
         </div>
         <div class="foot-links">
+          <a href="/leaderboard/">Leaderboard</a>
+          <a href="/spatial-reasoning-test/">Spatial reasoning test</a>
+          <a href="/llm-benchmarks/">LLM benchmarks</a>
+          <a href="/spatial-reasoning-benchmarks/">Spatial reasoning benchmarks</a>
           <a href="https://github.com/lkaesberg/SPaRC" target="_blank" rel="noopener">GitHub</a>
           <a href="https://huggingface.co/datasets/lkaesberg/SPaRC" target="_blank" rel="noopener">Hugging Face</a>
           <a href="https://aclanthology.org/2025.emnlp-main.526/" target="_blank" rel="noopener">Paper</a>

@@ -1,0 +1,50 @@
+title: LLM Spatial Reasoning Leaderboard | SPaRC Benchmark
+description: {{best}} solves {{best_all}} of the 500 SPaRC puzzles, humans {{human_all}}. Results for {{models}} models by difficulty level, with runs you can reproduce.
+h1: LLM spatial reasoning leaderboard
+modified: 2026-12-29
+
+<div class="text">
+<p class="lead">{{best}} leads the SPaRC benchmark with {{best_all}} of the 500 test puzzles. Humans solve {{human_all}}. On the hardest level the gap is much wider: {{best_hard}} against {{human_hard}}.</p>
+<p>SPaRC asks a language model to draw one line through a grid so that every rule on the board holds. The table shows how many puzzles each model solves, from level 1 (easy) to level 5 (hard).</p>
+<p class="updated">Newest results from {{updated}}.</p>
+<div class="btns"><a class="btn btn-main" href="/spatial-reasoning-test/">Try five puzzles yourself</a><a class="btn" href="#add">Add a model</a></div>
+</div>
+
+<h2 id="single-shot">One answer per puzzle</h2>
+<p class="text">The model sees the whole puzzle once and writes the full path. This is the standard SPaRC setting.</p>
+{{single}}
+<p class="note text">The best score in each column is green and counts only runs on nearly all 500 puzzles. Runs differ in date, prompt version and settings, so small gaps between two rows don't mean much. The human row covers 100 puzzles with three people each, decided by majority.</p>
+
+<h2 id="step-by-step">One move at a time</h2>
+<p class="text">In <a href="https://arxiv.org/abs/2604.09338">Spatial-Gym</a>, the model picks one legal move, sees the updated board, and picks the next. It can't draw an invalid line here, only a wrong one.</p>
+{{step}}
+
+<h2 id="backtracking">One move at a time, with undo</h2>
+<p class="text">The same setting, but the model may walk back along its line.</p>
+{{back}}
+
+<div class="text">
+<h2>What the results show</h2>
+<h3>Difficulty still breaks the best model</h3>
+<p>{{best}} solves {{b1}} at level 1, {{b2}} at level 2, {{b3}} at level 3 and {{b4}} at level 4. At level 5 it drops to {{b5}}. Hard puzzles have larger grids and more rules that affect each other.</p>
+<h3>Newer models draw valid lines</h3>
+<p>In 2025, {{paper_invalid}} of o4-mini's answers were not a valid line at all: they jumped, crossed themselves or missed the exit. For {{best}} it is {{best_invalid}}.</p>
+<h3>More steps don't have to help</h3>
+<p>GPT-OSS 120B solves {{oss1}} in one answer, {{oss2}} move by move, and {{oss3}} when it may also undo moves.</p>
+
+<h2>How a run is scored</h2>
+<p>All 500 test puzzles come with every valid solution. An answer counts only if its path matches one of them, so there is no judge model and no partial credit. "Invalid path" is the share of answers that are not one continuous line from start to exit.</p>
+
+<h2 id="add">Add a model</h2>
+<p>Run the Inspect AI task with any model it supports:</p>
+<pre>pip install "sparc-puzzle[inspect]"
+inspect eval sparc/sparc --model &lt;provider/model&gt;</pre>
+<p>To get on this page, run <code>python leaderboard/run.py --model &lt;inspect-model-id&gt;</code> in the <a href="https://github.com/lkaesberg/SPaRC">SPaRC repository</a> and open a pull request with the new row. The numbers here are also available as <a href="/leaderboard/results.json">JSON</a>.</p>
+
+<h2>Related pages</h2>
+<ul class="links">
+<li><a href="/llm-benchmarks/">LLM benchmarks compared</a>: what each one tests and how well humans do</li>
+<li><a href="/spatial-reasoning-benchmarks/">Spatial reasoning benchmarks</a> for language and vision models</li>
+<li><a href="/#puzzle-rules">The seven puzzle rules</a></li>
+</ul>
+</div>

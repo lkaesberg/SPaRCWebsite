@@ -1,0 +1,45 @@
+title: Spatial Reasoning Benchmarks for LLMs and VLMs Compared
+description: 14 spatial reasoning benchmarks for language and vision models: input, skill, size, human results and the best model in each paper, with links.
+h1: Spatial reasoning benchmarks for LLMs and VLMs
+modified: 2026-12-29
+
+<div class="text">
+<p class="lead">Spatial reasoning benchmarks test whether a model understands where things are, how they fit together and how to get from one place to another. This page compares 14 of them, for text-only language models and for models that see images or video.</p>
+<p>In every paper here that reports results for both, people beat the best model.</p>
+<p class="updated">Checked against the original papers on 29 December 2026. This page is written by the makers of SPaRC, one of the 14.</p>
+</div>
+
+<h2 id="text">Benchmarks that work with text</h2>
+<p class="text">These can test a language model without vision. If it fails, poor eyesight is not the reason.</p>
+{{text}}
+
+<h2 id="vision">Benchmarks with images or video</h2>
+<p class="text">These test seeing and reasoning together, which is closer to robots, maps and everyday photos.</p>
+{{vision}}
+<p class="note text">"Best model in the paper" is the best result when the paper came out, not today's record. Humans and models were not always tested on the same questions; the table says so where they differ.</p>
+
+<div class="text">
+<h2>Which one fits your question</h2>
+<ul class="links">
+<li><strong>Planning and constraints:</strong> SPaRC. The model has to produce a full path, so guessing doesn't help.</li>
+<li><strong>Rooms and real scenes:</strong> VSI-Bench for video, MMSI-Bench and MindCube for several photos.</li>
+<li><strong>Classic tests of mental rotation and folding:</strong> SpatialViz-Bench and SPACE.</li>
+<li><strong>Simple prepositions:</strong> What'sUp.</li>
+<li><strong>Text against image on the same questions:</strong> SpatialEval and SPaRC.</li>
+<li><strong>Many benchmarks at once:</strong> <a href="https://arxiv.org/abs/2508.13142">EASI</a>, an evaluation suite that runs eight of them, with <a href="https://easi.lmms-lab.com/leaderboard/">a shared leaderboard</a>.</li>
+</ul>
+
+<h2>Text or image: it changes the result</h2>
+<p>In the SPaRC paper, o4-mini solved 15.8% of the puzzles as text and 5.6% as images. A later study, <a href="https://arxiv.org/abs/2608.21170">Is Visual Prompting All You Need?</a>, drew the same puzzles more clearly and saw models solve up to 34 percentage points more. So a low score on an image benchmark can come from seeing badly, from reasoning badly, or from both.</p>
+
+<h2>What is different about SPaRC</h2>
+<p>SPaRC puzzles have checkable answers: a path is right or wrong, and all valid solutions are known. They come in five difficulty levels, which shows where a model stops coping. In our newest runs {{best}} solves {{best_all}} overall but {{best_hard}} at level 5, where people reach {{human_hard}}.</p>
+<p>It has limits too. The puzzles are small, artificial grids, so a good score doesn't show that a model can find its way through a building. The test puzzles are public and could end up in training data.</p>
+
+<h2>More on this site</h2>
+<ul class="links">
+<li><a href="/leaderboard/">SPaRC leaderboard</a> with results by difficulty level</li>
+<li><a href="/spatial-reasoning-test/">Spatial reasoning test</a>: try five of the puzzles</li>
+<li><a href="/llm-benchmarks/">LLM benchmarks compared</a>, from MMLU to ARC-AGI</li>
+</ul>
+</div>

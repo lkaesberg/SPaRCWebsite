@@ -18,6 +18,15 @@ This repository hosts the code for the SPaRC dataset website. SPaRC contains 1,0
 - Puzzle visualization tools
 - Automatic solvers
 
+## Update the leaderboard and pages
+
+The pages `/leaderboard/`, `/spatial-reasoning-test/`, `/llm-benchmarks/` and `/spatial-reasoning-benchmarks/`, the first table on the homepage and `sitemap.xml` are built by a script. Change `leaderboard/results.json` or the texts in `_src/`, then run:
+
+```bash
+python3 _src/build.py
+node _src/check_test.js   # checks the puzzles of the test page
+```
+
 ## Links
 
 - **Website**: [sparc.gipplab.org](https://sparc.gipplab.org)

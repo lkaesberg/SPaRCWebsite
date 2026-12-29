@@ -1,0 +1,46 @@
+title: Spatial Reasoning Test: 5 Free Puzzles, You vs. AI | SPaRC
+description: A free spatial reasoning test in your browser. Solve five line puzzles from easy to hard and compare yourself with other people and with AI models.
+h1: Spatial reasoning test: you against AI
+modified: 2026-12-29
+
+<div class="text">
+<p class="lead">Five puzzles, one from each difficulty level. Draw a line from the start to the exit that follows every rule on the board. At the end you see how people and AI models did at the same levels.</p>
+</div>
+<noscript><p>The puzzles need JavaScript.</p></noscript>
+<div id="t-play">
+<div class="test">
+<div class="stage"><svg id="t-board" viewBox="0 0 400 400" tabindex="0" role="application" aria-label="Puzzle board. Draw with the mouse, a finger or the arrow keys. Enter checks the line, Backspace goes back." aria-describedby="t-msg"></svg></div>
+<div>
+<h2 id="t-step">Puzzle 1 of 5</h2>
+<p id="t-msg" aria-live="polite">Loading the puzzles.</p>
+<div class="btns"><button type="button" class="btn btn-main" id="t-check" disabled>Check</button><button type="button" class="btn btn-main" id="t-next" hidden>Next puzzle</button><button type="button" class="btn" id="t-undo">Undo</button><button type="button" class="btn" id="t-skip">Show a solution</button></div>
+<ul id="t-rules"></ul>
+</div>
+</div>
+</div>
+<section id="t-result" hidden>
+<h2 id="t-score" tabindex="-1"></h2>
+<div class="table"><table class="scores" id="t-table"><thead><tr><th scope="col">Level</th><th scope="col">You</th><th scope="col" class="num">Your time</th><th scope="col" class="num">Humans</th><th scope="col" class="num">{{best}}</th><th scope="col" class="num">o4-mini</th></tr></thead><tbody></tbody></table></div>
+<p class="note text">The percentages are shares of puzzles solved at that level. A model gets one answer per puzzle, so compare your first tries with it.</p>
+<div class="btns"><button type="button" class="btn btn-main" id="t-again">Five new puzzles</button><button type="button" class="btn" id="t-share">Copy result</button><a class="btn" href="/leaderboard/">See all models</a></div>
+</section>
+
+<div class="text">
+<h2>How people and AI models do</h2>
+<p>With one puzzle from each level, people would solve {{human5}} of 5 on average. {{best}}, the best model we have tested, would solve {{best5}}. In 2025 the best model was o4-mini, at {{paper5}}.</p>
+<p>The levels feel very different. In our study, half of the level 1 puzzles took people less than 7.1 seconds. At level 5 the median was 85.6 seconds.</p>
+<p>The people in the study were six students and researchers in computer science. Three of them worked on each puzzle, and it counted as solved when most of them found a solution. Expect your own result to be a little lower.</p>
+
+<h2>What the test measures</h2>
+<p>Spatial reasoning means working out in your head how shapes, positions and paths fit together. These puzzles need three parts of it:</p>
+<ul class="links">
+<li><strong>Planning a path:</strong> an early wrong turn can block the exit.</li>
+<li><strong>Seeing regions:</strong> your line cuts the board into areas, and many rules apply to a whole area.</li>
+<li><strong>Fitting shapes:</strong> some areas must have an exact outline.</li>
+</ul>
+<p>This is a set of research puzzles, not an aptitude test or an IQ test. It gives you no score for a job application, and five puzzles are too few to judge anyone's ability.</p>
+
+<h2>Where the puzzles come from</h2>
+<p>They belong to <a href="/">SPaRC</a>, a benchmark of 1,000 puzzles from the University of Göttingen that tests how well language models reason about space. The style is inspired by the video game <em>The Witness</em>. Your answers stay in your browser and are not sent anywhere.</p>
+<p>Want more? <a href="/annotate.html?url=https://huggingface.co/datasets/lkaesberg/SPaRC/raw/main/puzzle_all_test.jsonl">Work through all 500 test puzzles</a> or <a href="/visualizer.html">open the puzzle solver</a>.</p>
+</div>
