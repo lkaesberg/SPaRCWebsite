@@ -1,0 +1,59 @@
+title: LLM Benchmarks Compared: What Each One Tests (2026)
+description: 17 LLM benchmarks side by side: what the model has to do, how many test items there are, how well humans do, and whether the test data is public.
+h1: LLM benchmarks compared
+modified: 2026-12-29
+
+<div class="text">
+<p class="lead">An LLM benchmark is a fixed set of tasks with a way to score the answers. This page compares 17 of them by what they test, how large they are, how well people do and who can see the questions.</p>
+<p>There are no model scores here, because they change every few weeks. Each name links to the official page, where you find the current results.</p>
+<p class="updated">Checked against the original papers and websites on 29 December 2026. This page is written by the makers of SPaRC, one of the 17.</p>
+</div>
+
+<h2 id="choose">Which benchmark to look at</h2>
+<div class="table"><table class="wide"><thead><tr><th scope="col">You want to know</th><th scope="col">Look at</th><th scope="col">Keep in mind</th></tr></thead><tbody>
+<tr><th scope="row">Can it work in my codebase?</th><td>SWE-bench, Terminal-Bench</td><td>The agent around the model changes the score too</td></tr>
+<tr><th scope="row">Does it know hard facts?</th><td>GPQA, Humanity's Last Exam</td><td>Some reference answers are disputed among experts</td></tr>
+<tr><th scope="row">Can it handle a new kind of problem?</th><td>ARC-AGI-2, ARC-AGI-3</td><td>Hidden tasks make memorising hard</td></tr>
+<tr><th scope="row">Can it plan and reason about space?</th><td><a href="/leaderboard/">SPaRC</a>, <a href="/spatial-reasoning-benchmarks/">other spatial benchmarks</a></td><td>Check if the input is text or an image</td></tr>
+<tr><th scope="row">Is it good at maths?</th><td>FrontierMath, the newest AIME</td><td>Older AIME years may be in the training data</td></tr>
+<tr><th scope="row">Do people like its answers?</th><td>Arena</td><td>Preference is not the same as being right</td></tr>
+</tbody></table></div>
+
+<h2 id="reasoning">Reasoning benchmarks</h2>
+<p class="text">These tasks need little knowledge. The model has to find a rule, plan ahead or keep track of several conditions.</p>
+{{reasoning}}
+<p class="text">On <a href="/">SPaRC</a>, {{best}} solves {{best_all}} of the puzzles in our newest runs, and {{best_hard}} on the hardest level. You can <a href="/spatial-reasoning-test/">try five of the puzzles yourself</a>. ARC-AGI-1 from 2019 is the older version of ARC-AGI-2 and uses the same format with simpler rules.</p>
+
+<h2 id="knowledge">Knowledge benchmarks</h2>
+<p class="text">Exam questions, mostly multiple choice. They are cheap to run, and the easier ones no longer separate the best models: the authors of Humanity's Last Exam write that models score over 90% on MMLU.</p>
+{{knowledge}}
+<p class="text">Humanity's Last Exam estimates that experts disagree with 15.4% of its answers. A score close to the top of such a test says less than it seems to.</p>
+
+<h2 id="maths">Maths benchmarks</h2>
+{{maths}}
+<p class="text">AIME is a contest for students and not made for AI. The researchers behind MathArena found strong signs that the 2024 problems were in training data. FrontierMath corrected many of its problems in version 2, so compare only scores from the same version. OpenAI paid for FrontierMath and has access to much of it.</p>
+
+<h2 id="coding">Coding benchmarks</h2>
+{{coding}}
+<p class="text">OpenAI helped build SWE-bench Verified and stopped reporting it in February 2026, because it found flawed tasks and signs that models had seen them. The SWE-bench team still runs its leaderboard.</p>
+
+<h2 id="general">Instructions, preference and mixed tests</h2>
+{{general}}
+
+<div class="text">
+<h2>How to read a benchmark score</h2>
+<h3>Check who could see the questions</h3>
+<p>If the questions and answers are public, they can end up in training data. That is true for SPaRC as well: its test puzzles and solutions are public. Benchmarks with hidden or new questions avoid this, but outsiders can't check them as easily.</p>
+<h3>Check the human number</h3>
+<p>"Human level" can mean untrained crowd workers, students or experts in the field. On GPQA, experts reach 65% and other skilled people 34%.</p>
+<h3>Check the settings</h3>
+<p>Reasoning effort, number of attempts, tools and prompt all change a score. Two numbers from different reports are often not comparable.</p>
+<h3>Look past the average</h3>
+<p>{{best}} solves {{best_all}} of SPaRC, which looks close to the human {{human_all}}. At the hardest level it is {{best_hard}} against {{human_hard}}.</p>
+<h3>Mind small differences</h3>
+<p>On a test with 100 items, one item is a whole percentage point. A gap of two or three points can be chance.</p>
+
+<h2>Run a benchmark yourself</h2>
+<p>Two open tools cover most public benchmarks: <a href="https://inspect.aisi.org.uk/">Inspect AI</a> from the UK AI Security Institute and the <a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness</a> from EleutherAI. SPaRC works with both, and <a href="/#evaluate">the commands are on the homepage</a>.</p>
+<p>For your own product, 50 real examples of your task often tell you more than any public benchmark.</p>
+</div>

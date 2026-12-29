@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Benchmarks Compared: What Each One Tests (2026)</title>
+<meta name="description" content="17 LLM benchmarks side by side: what the model has to do, how many test items there are, how well humans do, and whether the test data is public.">
+<link rel="canonical" href="https://sparc.gipplab.org/llm-benchmarks/">
+<link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#00a07a">
+<meta property="og:site_name" content="SPaRC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sparc.gipplab.org/llm-benchmarks/">
+<meta property="og:title" content="LLM Benchmarks Compared: What Each One Tests (2026)">
+<meta property="og:description" content="17 LLM benchmarks side by side: what the model has to do, how many test items there are, how well humans do, and whether the test data is public.">
+<meta property="og:image" content="https://sparc.gipplab.org/graphics/og-card.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://sparc.gipplab.org/llm-benchmarks/", "url": "https://sparc.gipplab.org/llm-benchmarks/", "name": "LLM benchmarks compared", "headline": "LLM benchmarks compared", "description": "17 LLM benchmarks side by side: what the model has to do, how many test items there are, how well humans do, and whether the test data is public.", "dateModified": "2026-12-29", "inLanguage": "en", "author": {"@type": "Person", "name": "Lars Benedikt Kaesberg", "url": "https://github.com/lkaesberg"}, "publisher": {"@type": "ResearchOrganization", "name": "GippLab, University of Göttingen", "url": "https://gipplab.org/"}, "about": {"@type": "Dataset", "name": "SPaRC: A Spatial Pathfinding Reasoning Challenge", "url": "https://sparc.gipplab.org/", "description": "1,000 grid pathfinding puzzles that test spatial reasoning in language models.", "license": "https://creativecommons.org/licenses/by-sa/4.0/", "creator": {"@type": "Person", "name": "Lars Benedikt Kaesberg"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SPaRC", "item": "https://sparc.gipplab.org/"}, {"@type": "ListItem", "position": 2, "name": "LLM benchmarks compared", "item": "https://sparc.gipplab.org/llm-benchmarks/"}]}]}</script>
+</head>
+<body>
+<!-- Built by _src/build.py. Edit the text there, not here. -->
+<nav class="nav" aria-label="Main"><div class="wrap"><a class="brand" href="/" aria-label="SPaRC home"><img src="/favicon/favicon.svg" alt="" width="26" height="26"><span>SPaRC</span></a><ul><li><a href="/leaderboard/">Leaderboard</a></li><li><a href="/spatial-reasoning-test/">Take the test</a></li><li><a href="/llm-benchmarks/" aria-current=page>LLM benchmarks</a></li><li><a href="/spatial-reasoning-benchmarks/">Spatial benchmarks</a></li><li><a href="/#evaluate">Evaluate a model</a></li></ul></div></nav>
+<main class="wrap">
+<h1>LLM benchmarks compared</h1>
+<div class="text">
+<p class="lead">An LLM benchmark is a fixed set of tasks with a way to score the answers. This page compares 17 of them by what they test, how large they are, how well people do and who can see the questions.</p>
+<p>There are no model scores here, because they change every few weeks. Each name links to the official page, where you find the current results.</p>
+<p class="updated">Checked against the original papers and websites on 29 December 2026. This page is written by the makers of SPaRC, one of the 17.</p>
+</div>
+
+<h2 id="choose">Which benchmark to look at</h2>
+<div class="table"><table class="wide"><thead><tr><th scope="col">You want to know</th><th scope="col">Look at</th><th scope="col">Keep in mind</th></tr></thead><tbody>
+<tr><th scope="row">Can it work in my codebase?</th><td>SWE-bench, Terminal-Bench</td><td>The agent around the model changes the score too</td></tr>
+<tr><th scope="row">Does it know hard facts?</th><td>GPQA, Humanity's Last Exam</td><td>Some reference answers are disputed among experts</td></tr>
+<tr><th scope="row">Can it handle a new kind of problem?</th><td>ARC-AGI-2, ARC-AGI-3</td><td>Hidden tasks make memorising hard</td></tr>
+<tr><th scope="row">Can it plan and reason about space?</th><td><a href="/leaderboard/">SPaRC</a>, <a href="/spatial-reasoning-benchmarks/">other spatial benchmarks</a></td><td>Check if the input is text or an image</td></tr>
+<tr><th scope="row">Is it good at maths?</th><td>FrontierMath, the newest AIME</td><td>Older AIME years may be in the training data</td></tr>
+<tr><th scope="row">Do people like its answers?</th><td>Arena</td><td>Preference is not the same as being right</td></tr>
+</tbody></table></div>
+
+<h2 id="reasoning">Reasoning benchmarks</h2>
+<p class="text">These tasks need little knowledge. The model has to find a rule, plan ahead or keep track of several conditions.</p>
+<div class="table" tabindex="0" role="region" aria-label="LLM benchmarks: reasoning"><table class="wide"><thead><tr><th scope="col">Benchmark</th><th scope="col">Year</th><th scope="col">What the model does</th><th scope="col">Test items</th><th scope="col">Human result</th><th scope="col">Test data</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://arcprize.org/arc-agi/2">ARC-AGI-2</a></th><td class="year">2025</td><td>Work out the rule behind a few grid examples and apply it</td><td>120 per evaluation set</td><td>66% of attempts by members of the public; at least two people solved every task</td><td>One public set, two hidden sets</td></tr>
+<tr><th scope="row"><a href="https://arcprize.org/arc-agi/3">ARC-AGI-3</a></th><td class="year">2026</td><td>Explore small game worlds without instructions and find the goal</td><td>135 environments</td><td>People solved every environment</td><td>25 public, 110 hidden</td></tr>
+<tr><th scope="row"><a href="/">SPaRC</a></th><td class="year">2025</td><td>Draw one line through a grid so that every rule holds</td><td>500</td><td>98.0% (majority of three people, on 100 puzzles)</td><td>Public, with solutions</td></tr>
+<tr><th scope="row"><a href="https://github.com/suzgunmirac/BIG-Bench-Hard">BIG-Bench Hard</a></th><td class="year">2022</td><td>23 logic, language and algorithm tasks</td><td>6,511</td><td>67.7% (average rater), 94.4% (best rater)</td><td>Public</td></tr>
+</tbody></table></div>
+<p class="text">On <a href="/">SPaRC</a>, GPT-6.1 Sol solves 83.6% of the puzzles in our newest runs, and 49.4% on the hardest level. You can <a href="/spatial-reasoning-test/">try five of the puzzles yourself</a>. ARC-AGI-1 from 2019 is the older version of ARC-AGI-2 and uses the same format with simpler rules.</p>
+
+<h2 id="knowledge">Knowledge benchmarks</h2>
+<p class="text">Exam questions, mostly multiple choice. They are cheap to run, and the easier ones no longer separate the best models: the authors of Humanity's Last Exam write that models score over 90% on MMLU.</p>
+<div class="table" tabindex="0" role="region" aria-label="LLM benchmarks: knowledge"><table class="wide"><thead><tr><th scope="col">Benchmark</th><th scope="col">Year</th><th scope="col">What the model does</th><th scope="col">Test items</th><th scope="col">Human result</th><th scope="col">Test data</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/hendrycks/test">MMLU</a></th><td class="year">2020</td><td>Exam questions in 57 subjects, four options each</td><td>about 14,000</td><td>34.5% (crowd workers without special training)</td><td>Public</td></tr>
+<tr><th scope="row"><a href="https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro">MMLU-Pro</a></th><td class="year">2024</td><td>A harder MMLU in 14 fields, up to ten options</td><td>12,032</td><td>Not reported</td><td>Public</td></tr>
+<tr><th scope="row"><a href="https://github.com/idavidrein/gpqa">GPQA</a></th><td class="year">2023</td><td>Graduate-level biology, physics and chemistry questions</td><td>448, of which 198 are the Diamond set</td><td>65% (experts in the field), 34% (other skilled people with web access)</td><td>Public on request</td></tr>
+<tr><th scope="row"><a href="https://lastexam.ai">Humanity's Last Exam</a></th><td class="year">2025</td><td>Expert questions in more than 100 subjects, some with an image</td><td>2,500</td><td>Not reported</td><td>Public on request, plus a private set</td></tr>
+</tbody></table></div>
+<p class="text">Humanity's Last Exam estimates that experts disagree with 15.4% of its answers. A score close to the top of such a test says less than it seems to.</p>
+
+<h2 id="maths">Maths benchmarks</h2>
+<div class="table" tabindex="0" role="region" aria-label="LLM benchmarks: maths"><table class="wide"><thead><tr><th scope="col">Benchmark</th><th scope="col">Year</th><th scope="col">What the model does</th><th scope="col">Test items</th><th scope="col">Human result</th><th scope="col">Test data</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://matharena.ai">AIME</a></th><td class="year">yearly</td><td>US high-school competition problems with a whole number as the answer</td><td>30 a year</td><td>84.35% (top 1% of participants, 2025)</td><td>Public after each contest</td></tr>
+<tr><th scope="row"><a href="https://epoch.ai/frontiermath">FrontierMath</a></th><td class="year">2024</td><td>Original problems from undergraduate to research level</td><td>338</td><td>19% (average team), on 23 of the problems</td><td>Private, 12 public examples</td></tr>
+</tbody></table></div>
+<p class="text">AIME is a contest for students and not made for AI. The researchers behind MathArena found strong signs that the 2024 problems were in training data. FrontierMath corrected many of its problems in version 2, so compare only scores from the same version. OpenAI paid for FrontierMath and has access to much of it.</p>
+
+<h2 id="coding">Coding benchmarks</h2>
+<div class="table" tabindex="0" role="region" aria-label="LLM benchmarks: coding"><table class="wide"><thead><tr><th scope="col">Benchmark</th><th scope="col">Year</th><th scope="col">What the model does</th><th scope="col">Test items</th><th scope="col">Human result</th><th scope="col">Test data</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/openai/human-eval">HumanEval</a></th><td class="year">2021</td><td>Write a Python function from its description</td><td>164</td><td>Not reported</td><td>Public</td></tr>
+<tr><th scope="row"><a href="https://livecodebench.github.io">LiveCodeBench</a></th><td class="year">2024</td><td>Solve programming contest problems, sorted by date</td><td>1,055 (version 6)</td><td>Not reported</td><td>Public, with dates</td></tr>
+<tr><th scope="row"><a href="https://www.swebench.com">SWE-bench</a></th><td class="year">2023</td><td>Fix a real GitHub issue in a Python project</td><td>2,294, of which 500 are the Verified set</td><td>Not reported</td><td>Public</td></tr>
+<tr><th scope="row"><a href="https://www.tbench.ai">Terminal-Bench</a></th><td class="year">2025</td><td>Finish a realistic job in a command line</td><td>66 (version 4.1)</td><td>Not reported</td><td>Public, changes with each version</td></tr>
+</tbody></table></div>
+<p class="text">OpenAI helped build SWE-bench Verified and stopped reporting it in February 2026, because it found flawed tasks and signs that models had seen them. The SWE-bench team still runs its leaderboard.</p>
+
+<h2 id="general">Instructions, preference and mixed tests</h2>
+<div class="table" tabindex="0" role="region" aria-label="LLM benchmarks: general"><table class="wide"><thead><tr><th scope="col">Benchmark</th><th scope="col">Year</th><th scope="col">What the model does</th><th scope="col">Test items</th><th scope="col">Human result</th><th scope="col">Test data</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/google-research/google-research/tree/master/instruction_following_eval">IFEval</a></th><td class="year">2023</td><td>Follow instructions a program can check, such as a word limit</td><td>541</td><td>Not reported</td><td>Public</td></tr>
+<tr><th scope="row"><a href="https://livebench.ai">LiveBench</a></th><td class="year">2024</td><td>Agent jobs and short questions, renewed over time</td><td>464 (December 2026)</td><td>Not reported</td><td>Private since version 2</td></tr>
+<tr><th scope="row"><a href="https://arena.ai">Arena (formerly LMArena)</a></th><td class="year">2023</td><td>Answer a visitor's question better than an anonymous rival</td><td>No fixed set</td><td>People are the judges</td><td>Live questions from users</td></tr>
+</tbody></table></div>
+
+<div class="text">
+<h2>How to read a benchmark score</h2>
+<h3>Check who could see the questions</h3>
+<p>If the questions and answers are public, they can end up in training data. That is true for SPaRC as well: its test puzzles and solutions are public. Benchmarks with hidden or new questions avoid this, but outsiders can't check them as easily.</p>
+<h3>Check the human number</h3>
+<p>"Human level" can mean untrained crowd workers, students or experts in the field. On GPQA, experts reach 65% and other skilled people 34%.</p>
+<h3>Check the settings</h3>
+<p>Reasoning effort, number of attempts, tools and prompt all change a score. Two numbers from different reports are often not comparable.</p>
+<h3>Look past the average</h3>
+<p>GPT-6.1 Sol solves 83.6% of SPaRC, which looks close to the human 98.0%. At the hardest level it is 49.4% against 94.5%.</p>
+<h3>Mind small differences</h3>
+<p>On a test with 100 items, one item is a whole percentage point. A gap of two or three points can be chance.</p>
+
+<h2>Run a benchmark yourself</h2>
+<p>Two open tools cover most public benchmarks: <a href="https://inspect.aisi.org.uk/">Inspect AI</a> from the UK AI Security Institute and the <a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness</a> from EleutherAI. SPaRC works with both, and <a href="/#evaluate">the commands are on the homepage</a>.</p>
+<p>For your own product, 50 real examples of your task often tell you more than any public benchmark.</p>
+</div>
+</main>
+<footer><div class="wrap"><ul><li><a href="/">SPaRC benchmark</a></li><li><a href="/leaderboard/">Leaderboard</a></li><li><a href="/spatial-reasoning-test/">Take the test</a></li><li><a href="/llm-benchmarks/">LLM benchmarks</a></li><li><a href="/spatial-reasoning-benchmarks/">Spatial benchmarks</a></li><li><a href="/#evaluate">Evaluate a model</a></li><li><a href="https://huggingface.co/datasets/lkaesberg/SPaRC">Dataset</a></li><li><a href="https://github.com/lkaesberg/SPaRC">Code</a></li></ul>
+<p>SPaRC was published at <a href="https://aclanthology.org/2025.emnlp-main.526/">EMNLP 2025</a> by Lars Benedikt Kaesberg, Jan Philip Wahle, Terry Ruas and Bela Gipp, University of Göttingen.</p></div></footer>
+</body>
+</html>

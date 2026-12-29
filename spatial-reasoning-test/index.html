@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Reasoning Test: 5 Free Puzzles, You vs. AI | SPaRC</title>
+<meta name="description" content="A free spatial reasoning test in your browser. Solve five line puzzles from easy to hard and compare yourself with other people and with AI models.">
+<link rel="canonical" href="https://sparc.gipplab.org/spatial-reasoning-test/">
+<link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#00a07a">
+<meta property="og:site_name" content="SPaRC">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sparc.gipplab.org/spatial-reasoning-test/">
+<meta property="og:title" content="Spatial Reasoning Test: 5 Free Puzzles, You vs. AI | SPaRC">
+<meta property="og:description" content="A free spatial reasoning test in your browser. Solve five line puzzles from easy to hard and compare yourself with other people and with AI models.">
+<meta property="og:image" content="https://sparc.gipplab.org/graphics/og-card.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://sparc.gipplab.org/spatial-reasoning-test/", "url": "https://sparc.gipplab.org/spatial-reasoning-test/", "name": "Spatial reasoning test: you against AI", "headline": "Spatial reasoning test: you against AI", "description": "A free spatial reasoning test in your browser. Solve five line puzzles from easy to hard and compare yourself with other people and with AI models.", "dateModified": "2026-12-29", "inLanguage": "en", "author": {"@type": "Person", "name": "Lars Benedikt Kaesberg", "url": "https://github.com/lkaesberg"}, "publisher": {"@type": "ResearchOrganization", "name": "GippLab, University of Göttingen", "url": "https://gipplab.org/"}, "about": {"@type": "Dataset", "name": "SPaRC: A Spatial Pathfinding Reasoning Challenge", "url": "https://sparc.gipplab.org/", "description": "1,000 grid pathfinding puzzles that test spatial reasoning in language models.", "license": "https://creativecommons.org/licenses/by-sa/4.0/", "creator": {"@type": "Person", "name": "Lars Benedikt Kaesberg"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SPaRC", "item": "https://sparc.gipplab.org/"}, {"@type": "ListItem", "position": 2, "name": "Spatial reasoning test: you against AI", "item": "https://sparc.gipplab.org/spatial-reasoning-test/"}]}]}</script>
+</head>
+<body>
+<!-- Built by _src/build.py. Edit the text there, not here. -->
+<nav class="nav" aria-label="Main"><div class="wrap"><a class="brand" href="/" aria-label="SPaRC home"><img src="/favicon/favicon.svg" alt="" width="26" height="26"><span>SPaRC</span></a><ul><li><a href="/leaderboard/">Leaderboard</a></li><li><a href="/spatial-reasoning-test/" aria-current=page>Take the test</a></li><li><a href="/llm-benchmarks/">LLM benchmarks</a></li><li><a href="/spatial-reasoning-benchmarks/">Spatial benchmarks</a></li><li><a href="/#evaluate">Evaluate a model</a></li></ul></div></nav>
+<main class="wrap">
+<h1>Spatial reasoning test: you against AI</h1>
+<div class="text">
+<p class="lead">Five puzzles, one from each difficulty level. Draw a line from the start to the exit that follows every rule on the board. At the end you see how people and AI models did at the same levels.</p>
+</div>
+<noscript><p>The puzzles need JavaScript.</p></noscript>
+<div id="t-play">
+<div class="test">
+<div class="stage"><svg id="t-board" viewBox="0 0 400 400" tabindex="0" role="application" aria-label="Puzzle board. Draw with the mouse, a finger or the arrow keys. Enter checks the line, Backspace goes back." aria-describedby="t-msg"></svg></div>
+<div>
+<h2 id="t-step">Puzzle 1 of 5</h2>
+<p id="t-msg" aria-live="polite">Loading the puzzles.</p>
+<div class="btns"><button type="button" class="btn btn-main" id="t-check" disabled>Check</button><button type="button" class="btn btn-main" id="t-next" hidden>Next puzzle</button><button type="button" class="btn" id="t-undo">Undo</button><button type="button" class="btn" id="t-skip">Show a solution</button></div>
+<ul id="t-rules"></ul>
+</div>
+</div>
+</div>
+<section id="t-result" hidden>
+<h2 id="t-score" tabindex="-1"></h2>
+<div class="table"><table class="scores" id="t-table"><thead><tr><th scope="col">Level</th><th scope="col">You</th><th scope="col" class="num">Your time</th><th scope="col" class="num">Humans</th><th scope="col" class="num">GPT-6.1 Sol</th><th scope="col" class="num">o4-mini</th></tr></thead><tbody></tbody></table></div>
+<p class="note text">The percentages are shares of puzzles solved at that level. A model gets one answer per puzzle, so compare your first tries with it.</p>
+<div class="btns"><button type="button" class="btn btn-main" id="t-again">Five new puzzles</button><button type="button" class="btn" id="t-share">Copy result</button><a class="btn" href="/leaderboard/">See all models</a></div>
+</section>
+
+<div class="text">
+<h2>How people and AI models do</h2>
+<p>With one puzzle from each level, people would solve 4.9 of 5 on average. GPT-6.1 Sol, the best model we have tested, would solve 4.1. In 2025 the best model was o4-mini, at 0.8.</p>
+<p>The levels feel very different. In our study, half of the level 1 puzzles took people less than 7.1 seconds. At level 5 the median was 85.6 seconds.</p>
+<p>The people in the study were six students and researchers in computer science. Three of them worked on each puzzle, and it counted as solved when most of them found a solution. Expect your own result to be a little lower.</p>
+
+<h2>What the test measures</h2>
+<p>Spatial reasoning means working out in your head how shapes, positions and paths fit together. These puzzles need three parts of it:</p>
+<ul class="links">
+<li><strong>Planning a path:</strong> an early wrong turn can block the exit.</li>
+<li><strong>Seeing regions:</strong> your line cuts the board into areas, and many rules apply to a whole area.</li>
+<li><strong>Fitting shapes:</strong> some areas must have an exact outline.</li>
+</ul>
+<p>This is a set of research puzzles, not an aptitude test or an IQ test. It gives you no score for a job application, and five puzzles are too few to judge anyone's ability.</p>
+
+<h2>Where the puzzles come from</h2>
+<p>They belong to <a href="/">SPaRC</a>, a benchmark of 1,000 puzzles from the University of Göttingen that tests how well language models reason about space. The style is inspired by the video game <em>The Witness</em>. Your answers stay in your browser and are not sent anywhere.</p>
+<p>Want more? <a href="/annotate.html?url=https://huggingface.co/datasets/lkaesberg/SPaRC/raw/main/puzzle_all_test.jsonl">Work through all 500 test puzzles</a> or <a href="/visualizer.html">open the puzzle solver</a>.</p>
+</div>
+</main>
+<footer><div class="wrap"><ul><li><a href="/">SPaRC benchmark</a></li><li><a href="/leaderboard/">Leaderboard</a></li><li><a href="/spatial-reasoning-test/">Take the test</a></li><li><a href="/llm-benchmarks/">LLM benchmarks</a></li><li><a href="/spatial-reasoning-benchmarks/">Spatial benchmarks</a></li><li><a href="/#evaluate">Evaluate a model</a></li><li><a href="https://huggingface.co/datasets/lkaesberg/SPaRC">Dataset</a></li><li><a href="https://github.com/lkaesberg/SPaRC">Code</a></li></ul>
+<p>SPaRC was published at <a href="https://aclanthology.org/2025.emnlp-main.526/">EMNLP 2025</a> by Lars Benedikt Kaesberg, Jan Philip Wahle, Terry Ruas and Bela Gipp, University of Göttingen.</p></div></footer>
+<script>window.SPARC_RATES={"human": {"1": 100.0, "2": 100.0, "3": 100.0, "4": 94.4, "5": 94.5}, "best": {"1": 100.0, "2": 94.1, "3": 87.6, "4": 82.6, "5": 49.4}, "paper": {"1": 47.7, "2": 19.5, "3": 10.7, "4": 1.2, "5": 1.1}, "bestName": "GPT-6.1 Sol", "bestOfFive": "4.1"};</script>
+<script src="/spatial-reasoning-test/test.js"></script>
+</body>
+</html>

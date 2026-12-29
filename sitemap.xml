@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sparc.gipplab.org/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sparc.gipplab.org/annotate.html</loc></url>
+  <url><loc>https://sparc.gipplab.org/leaderboard/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sparc.gipplab.org/llm-benchmarks/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sparc.gipplab.org/spatial-reasoning-benchmarks/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sparc.gipplab.org/spatial-reasoning-test/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sparc.gipplab.org/visualizer.html</loc></url>
+</urlset>
